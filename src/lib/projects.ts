@@ -1,6 +1,6 @@
-// Every claim on this site comes from the project's RESULTS.md or from the
-// fact ledger (job-autopilot/resume-pipeline/facts.md). Each measured number
-// carries the conditions it was measured under; keep them when editing.
+// Every claim on this site comes from the project's results file or my own
+// notes. Each measured number carries the conditions it was measured under;
+// keep them when editing.
 
 export type Measure = {
   value: string;
@@ -167,6 +167,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "stm32-sensor-dashboard",
+    repo: "https://github.com/sabih424/stm32-sensor-dashboard",
     name: "STM32 sensor-to-cloud dashboard",
     kind: "Personal project, embedded firmware",
     summary:
@@ -238,6 +239,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "ci-fix-bot",
+    repo: "https://github.com/sabih424/ci-fix-bot",
     name: "CI Fix Bot",
     kind: "Personal project, developer tools",
     summary:
@@ -260,7 +262,7 @@ export const PROJECTS: Project[] = [
       {
         value: "96%",
         label: "smaller CI logs before the model sees them",
-        conditions: "From the project's own evaluation. The deterministic filter and classifier run before any model call.",
+        conditions: "Average over 21 failed-job logs from GitHub Actions: 23,326 characters down to 929. The filter and classifier run before any model call. Plain tool output is already short, so the filter saves almost nothing there.",
       },
       {
         value: "280+",
@@ -287,6 +289,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "lockdoc",
+    repo: "https://github.com/sabih424/lockdoc",
     name: "lockdoc",
     kind: "Open-source project, developer tools",
     summary:
@@ -313,12 +316,12 @@ export const PROJECTS: Project[] = [
       {
         value: "0.38 ms",
         label: "p95 lookup time",
-        conditions: "From the project's own evaluation.",
+        conditions: "Warm lookups from the SQLite cache, n = 400, on WSL2 with Python 3.12. The first extraction of a package takes longer: p95 2.4 s on the PyPI set.",
       },
       {
         value: "8 of 15",
         label: "outdated-API solutions flagged, 0 false positives",
-        conditions: "From the project's own evaluation: 8 of 15 outdated-API solutions flagged, with no false positives.",
+        conditions: "lockdoc check run on 15 solutions written with the old API and 15 with the current one. It flagged 8 of the old ones and none of the current ones.",
       },
     ],
     decisions: [
