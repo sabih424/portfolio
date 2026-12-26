@@ -52,8 +52,8 @@ describe("re-import keys (port of LedgerLite's ImportHasher)", () => {
   });
 
   it("reports bad rows by line number", () => {
-    const { rows, errors } = parseRows("2026-13-45,X,1\n\n2026-11-01,Coffee,abc\n2026-11-01,Coffee,4.50");
+    const { rows, errors } = parseRows("2026-13-45,X,1\n\n2026-11-01,Coffee,abc\n2026-11-01,Coffee,4.50\n2026-02-30,X,1");
     expect(rows).toHaveLength(1);
-    expect(errors.map((e) => e.line)).toEqual([1, 3]);
+    expect(errors.map((e) => e.line)).toEqual([1, 3, 5]);
   });
 });

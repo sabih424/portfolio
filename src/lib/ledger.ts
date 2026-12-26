@@ -35,6 +35,13 @@ export function formatCents(cents: number): string {
 export type Row = { line: number; date: string; description: string; cents: number };
 export type RowError = { line: number; message: string };
 
+/** Date.parse accepts 2026-02-30 and rolls it into March, so check that the date survives a round trip. */
+function isRealDate(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s);
+}
+
 /** Reads "date,description,amount" lines. Keeps it simple: no quoted commas in the playground. */
 export function parseRows(text: string): { rows: Row[]; errors: RowError[] } {
   const rows: Row[] = [];
@@ -48,7 +55,7 @@ export function parseRows(text: string): { rows: Row[]; errors: RowError[] } {
       return;
     }
     const [date, description, amount] = parts.map((p) => p.trim());
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
+    if (!isRealDate(date)) {
       errors.push({ line, message: `"${date}" is not a date like 2026-11-28` });
       return;
     }
