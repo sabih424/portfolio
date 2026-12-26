@@ -43,7 +43,7 @@ and re-import keys must behave like the Java originals.
 | SEO | `src/app/sitemap.ts`, `src/app/robots.ts`, metadata in each page |
 | Playground | `src/components/FrameBuilder.tsx`, `src/components/ReimportDemo.tsx` |
 
-Every number in `projects.ts` comes from a project's RESULTS.md or the fact ledger. Keep each number's conditions
+Every number in `projects.ts` comes from the project's results file or my own notes. Keep each number's conditions
 when you edit it.
 
 ## Deploy on Vercel
