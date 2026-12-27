@@ -71,9 +71,9 @@ export const PROJECTS: Project[] = [
         conditions: "GET /api/summary, 2,000 requests from 8 concurrent clients after 100 warm-up requests, over 99,500 stored rows, 0 errors. Same laptop; client and server shared the CPU.",
       },
       {
-        value: "72",
+        value: "88",
         label: "tests, all passing",
-        conditions: "36 JUnit unit tests, 10 JUnit integration tests on a real PostgreSQL 17 through Testcontainers, and 26 Vitest and React Testing Library tests. GitHub Actions runs both suites.",
+        conditions: "50 JUnit unit tests, 12 JUnit integration tests on a real PostgreSQL 17 through Testcontainers, and 26 Vitest and React Testing Library tests. GitHub Actions runs both suites.",
       },
     ],
     decisions: [
@@ -206,9 +206,9 @@ export const PROJECTS: Project[] = [
         conditions: "No sequence numbers missing and no duplicates across the 10-minute run, with 0 CRC errors and 0 firmware drops. Renode emulation.",
       },
       {
-        value: "79",
+        value: "102",
         label: "tests, all passing",
-        conditions: "17 C unit tests under AddressSanitizer and UBSan, 56 Python tests for the gateway and backend, 1 integration test with real Mosquitto and TimescaleDB, 4 Robot Framework tests run headless in Renode, and 1 socket smoke test.",
+        conditions: "17 C unit tests under AddressSanitizer and UBSan, 79 Python tests for the gateway and backend, 1 integration test with real Mosquitto and TimescaleDB, 4 Robot Framework tests run headless in Renode, and 1 socket smoke test.",
       },
     ],
     decisions: [
